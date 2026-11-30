@@ -257,7 +257,7 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
 .inside{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;
   filter:brightness(.18) saturate(.6);transition:filter 1.4s ease .9s}
 .inside--bg{object-fit:cover;transform:scale(1.15)}
-.door-hero .inside--bg,.door-hero.up .inside--bg{filter:blur(22px) brightness(.45) saturate(.8)}
+.door-hero .hole img.inside.inside--bg{filter:blur(22px) brightness(.45) saturate(.8)}
 .inside-glow{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 100%,rgba(255,214,150,.35),transparent 70%);
   opacity:0;transition:opacity 1.2s ease 1.2s;mix-blend-mode:screen}
 .curtain{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;transform:translateY(0);

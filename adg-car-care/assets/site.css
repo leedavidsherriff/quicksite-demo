@@ -249,30 +249,24 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
 .explore__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 
 /* ================= the garage door hero ================= */
-.door-hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#0b0f16;isolation:isolate}
-.stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100svh * 1.7684));aspect-ratio:2688/1520;
-  transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform;
-  transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
-.hole{position:absolute;left:28.274%;top:34.605%;width:44.048%;height:45%;overflow:hidden;background:#05070b}
-.inside{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;
-  filter:brightness(.18) saturate(.6);transition:filter 1.4s ease .9s}
-.inside--bg{object-fit:cover;transform:scale(1.15)}
-.door-hero .hole img.inside.inside--bg{filter:blur(22px) brightness(.45) saturate(.8)}
-.inside-glow{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 100%,rgba(255,214,150,.35),transparent 70%);
-  opacity:0;transition:opacity 1.2s ease 1.2s;mix-blend-mode:screen}
-.curtain{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;transform:translateY(0);
-  box-shadow:0 10px 18px rgba(0,0,0,.45)}
-.stage .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:none;border-radius:0;box-shadow:none;aspect-ratio:auto;overflow:visible;transform:none;animation:none}
-
-/* phase 1: the door rolls up (a judder, then up into the drum) */
-.door-hero.up .curtain{animation:roll 2.6s cubic-bezier(.55,0,.3,1) forwards}
-@keyframes roll{0%{transform:translateY(0)}6%{transform:translateY(-1.2%)}10%{transform:translateY(-.6%)}100%{transform:translateY(-101%)}}
-.door-hero.up .inside{filter:brightness(1) saturate(1)}
-.door-hero.up .inside-glow{opacity:1}
-/* phase 2: walk in. JS sets --zoom to fill the screen with the doorway */
+.door-hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#11151b;isolation:isolate}
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100svh * 1.7143));aspect-ratio:1536/896;
+  transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform;transition:transform 2.2s cubic-bezier(.65,0,.2,1)}
+.stage .scene{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.72) saturate(.85);transition:filter 1.6s ease .6s}
+.door-hero.up .scene{filter:none}
+.spill{position:absolute;left:18%;right:18%;top:78%;height:22%;pointer-events:none;opacity:0;transition:opacity 1.6s ease .9s;
+  background:radial-gradient(60% 80% at 50% 0%,rgba(255,206,130,.45),transparent 70%);mix-blend-mode:screen}
+.door-hero.up .spill{opacity:1}
+.curtain-box{position:absolute;left:20.052%;top:1.674%;width:59.049%;height:82.031%;overflow:hidden}
+.curtain{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.door-hero.up .curtain{animation:roll 2.8s cubic-bezier(.5,0,.25,1) forwards}
+@keyframes roll{0%{transform:translateY(0)}5%{transform:translateY(-.8%)}9%{transform:translateY(-.3%)}100%{transform:translateY(-66%)}}
+.zoomto,.carbox{position:absolute;pointer-events:none}
+.zoomto{left:20.052%;top:29.576%;width:59.049%;height:54.129%}
+.carbox{left:39%;top:37.5%;width:22.5%;height:37.5%}
 .door-hero.in .stage{transform:var(--zoom)}
-.door-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1s ease;
-  background:linear-gradient(180deg,rgba(8,24,51,.55) 0%,rgba(8,24,51,.15) 35%,rgba(8,24,51,.55) 62%,rgba(8,24,51,.94) 100%)}
+.door-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease .6s;
+  background:linear-gradient(180deg,rgba(8,24,51,.45) 0%,rgba(8,24,51,0) 22%,rgba(8,24,51,0) 48%,rgba(8,24,51,.78) 72%,rgba(8,24,51,.96) 100%)}
 .door-hero.in::after{opacity:1}
 
 .door-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 16px max(28px,env(safe-area-inset-bottom));
@@ -280,12 +274,12 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
   transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1);pointer-events:none}
 .door-hero.ready .door-copy{opacity:1;transform:none;pointer-events:auto}
 .door-copy .status{background:rgba(8,24,51,.6);border-color:rgba(255,255,255,.18);color:#fff}
-.door-copy h1{font-size:clamp(46px,9vw,112px);font-weight:900;color:#fff}
+.door-copy h1{font-size:clamp(44px,8.4vw,104px);font-weight:900;color:#fff}
 .door-copy h1 b{color:var(--sky)}
 .door-copy .tag{font:italic 800 clamp(17px,2.3vw,24px)/1.25 var(--wide);margin:10px 0 0;color:rgba(255,255,255,.92)}
-.door-call{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.door-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px;max-width:760px}
-.door-nav .gbtn{padding:13px 12px;font-size:15px}
+.door-call{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.door-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;max-width:760px}
+.door-nav .gbtn{padding:12px 12px;font-size:15px}
 @media(min-width:700px){.door-nav{grid-template-columns:repeat(3,1fr)}}
 .replay{position:absolute;right:16px;bottom:max(28px,env(safe-area-inset-bottom));z-index:3;appearance:none;border:1px solid rgba(255,255,255,.25);
   background:rgba(8,24,51,.55);color:#fff;font:600 12px var(--mono);padding:8px 12px;border-radius:999px;cursor:pointer;opacity:0;transition:opacity .6s}
@@ -308,6 +302,6 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
 .tile:hover .tile__bd i{background:var(--blue)}
 
 @media (prefers-reduced-motion: reduce){
-  .stage,.inside,.inside-glow,.door-copy{transition:none}
-  .door-hero.up .curtain{animation:none;transform:translateY(-101%)}
+  .stage,.scene,.spill,.door-copy{transition:none}
+  .door-hero.up .curtain{animation:none;transform:translateY(-66%)}
 }

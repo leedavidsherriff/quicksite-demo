@@ -106,30 +106,38 @@
   }); }
 
   var hero=document.getElementById('doorHero'); if(!hero) return;
-  var stage=document.getElementById('stage'), hole=document.getElementById('hole');
+  var stage=document.getElementById('stage'), zt=document.getElementById('zoomto'), car=document.getElementById('carbox');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, timers=[];
 
-  // scale the stage about its centre so the doorway covers the screen
+  // walk in through the doorway: fill the screen with the opening, but keep the
+  // whole car in view above the buttons, and never show past the photo's edges
+  function rel(el){ // centre and size in unscaled stage px, relative to the stage centre
+    var sw=stage.offsetWidth, sh=stage.offsetHeight;
+    return {x:(el.offsetLeft+el.offsetWidth/2)-sw/2, y:(el.offsetTop+el.offsetHeight/2)-sh/2, w:el.offsetWidth, h:el.offsetHeight, sw:sw, sh:sh};
+  }
   function zoom(){
-    var s0=stage.getBoundingClientRect(), h0=hole.getBoundingClientRect();
-    var cur=s0.width/stage.offsetWidth, W=innerWidth, H=hero.clientHeight;
-    var hw=h0.width/cur, hh=h0.height/cur;
-    var dx=(h0.left+h0.width/2-(s0.left+s0.width/2))/cur, dy=(h0.top+h0.height/2-(s0.top+s0.height/2))/cur;
-    var s=Math.max(W/hw,H/hh)*1.03;
-    hero.style.setProperty('--zoom','translate(-50%,-50%) translate('+(-dx*s)+'px,'+(-dy*s)+'px) scale('+s+')');
+    var W=innerWidth, H=hero.clientHeight, z=rel(zt), c=rel(car), narrow=W<700;
+    var s=Math.max(W/z.w,H/z.h);
+    s=Math.min(s, (narrow?.94:.6)*W/c.w, (narrow?.42:.52)*H/c.h);
+    s=Math.max(s,1);
+    var ty=(narrow?.30:.36)*H;               // where the car's centre lands
+    var tx=-s*c.x, tY=(ty-H/2)-s*c.y;
+    var mx=(s*z.sw-W)/2, my=(s*z.sh-H)/2;    // keep the photo covering the screen
+    tx=Math.max(-mx,Math.min(mx,tx)); tY=Math.max(-my,Math.min(my,tY));
+    hero.style.setProperty('--zoom','translate(-50%,-50%) translate('+tx+'px,'+tY+'px) scale('+s+')');
   }
   function play(){
     timers.forEach(clearTimeout); timers=[];
     hero.classList.remove('up','in','ready'); void hero.offsetWidth; zoom();
     if(reduce){ hero.classList.add('up','in','ready'); return; }
-    timers.push(setTimeout(function(){hero.classList.add('up')},500));
-    timers.push(setTimeout(function(){hero.classList.add('in')},2900));
-    timers.push(setTimeout(function(){hero.classList.add('ready')},4100));
+    timers.push(setTimeout(function(){hero.classList.add('up')},700));
+    timers.push(setTimeout(function(){hero.classList.add('in')},3300));
+    timers.push(setTimeout(function(){hero.classList.add('ready')},4700));
   }
   var imgs=[].slice.call(hero.querySelectorAll('img')), left=imgs.length, started=false;
   function go(){ if(!started){ started=true; play(); } }
   imgs.forEach(function(i){ if(i.complete) left--; else i.addEventListener('load',function(){ if(--left<=0) go(); }); });
-  if(left<=0) go(); setTimeout(go,2500);
-  addEventListener('resize',function(){ zoom(); });
+  if(left<=0) go(); setTimeout(go,3000);
+  addEventListener('resize',zoom);
   document.getElementById('replay').addEventListener('click',play);
 })();

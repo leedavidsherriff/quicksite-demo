@@ -278,6 +278,8 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
 .door-copy h1{font-size:clamp(44px,8.4vw,104px);font-weight:900;color:#fff}
 .door-copy h1 b{color:var(--sky)}
 .door-copy .tag{font:italic 800 clamp(17px,2.3vw,24px)/1.25 var(--wide);margin:10px 0 0;color:rgba(255,255,255,.92)}
+.door-call .sm{display:none}
+@media(max-width:699px){.door-call .sm{display:inline}}
 .door-call{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .door-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;max-width:760px}
 .door-nav .gbtn{padding:12px 12px;font-size:15px}
@@ -293,7 +295,8 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
   .stage-clip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,var(--night));opacity:0;transition:opacity 1.2s ease 1s}
   .door-hero.in .stage-clip::after{opacity:1}
   .door-hero::after{display:none}
-  .door-copy h1{font-size:46px}
+  .door-copy h1{font-size:44px;font-stretch:100%}
+  .door-call .lg{display:none}
   .door-copy .tag{font-size:16px}
   .door-call{gap:8px}.door-call .gbtn{flex:1;padding:13px 10px}
 }

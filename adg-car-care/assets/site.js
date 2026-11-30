@@ -118,9 +118,9 @@
   function zoom(){
     var W=innerWidth, H=hero.clientHeight, z=rel(zt), c=rel(car), narrow=W<700;
     var s=Math.max(W/z.w,H/z.h);
-    s=Math.min(s, (narrow?.94:.6)*W/c.w, (narrow?.42:.52)*H/c.h);
+    s=Math.min(s, (narrow?.94:.6)*W/c.w, (narrow?.27:.52)*H/c.h);
     s=Math.max(s,1);
-    var ty=(narrow?.30:.36)*H;               // where the car's centre lands
+    var ty=(narrow?.23:.36)*H;               // where the car's centre lands
     var tx=-s*c.x, tY=(ty-H/2)-s*c.y;
     var mx=(s*z.sw-W)/2, my=(s*z.sh-H)/2;    // keep the photo covering the screen
     tx=Math.max(-mx,Math.min(mx,tx)); tY=Math.max(-my,Math.min(my,tY));

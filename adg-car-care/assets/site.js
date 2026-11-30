@@ -161,7 +161,8 @@
   x.addEventListener('click',function(e){ e.stopPropagation(); fin.classList.remove('show'); try{sessionStorage.setItem('adg-fin-x','1')}catch(e){} });
   function show(){ fin.hidden=false; requestAnimationFrame(function(){ fin.classList.add('show'); }); }
   var hero=document.getElementById('doorHero');
-  if(hero){ // wait for the door intro to finish
-    var t=setInterval(function(){ if(hero.classList.contains('ready')){ clearInterval(t); setTimeout(show,1400); } },300);
+  if(hero){ // home: the door's own buttons come first, so wait until they scroll past it
+    var onS=function(){ if(scrollY>hero.offsetHeight*.45){ removeEventListener('scroll',onS); show(); } };
+    addEventListener('scroll',onS,{passive:true}); onS();
   } else setTimeout(show,2500);
 })();

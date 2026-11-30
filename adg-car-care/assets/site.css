@@ -250,6 +250,7 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
 
 /* ================= the garage door hero ================= */
 .door-hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#11151b;isolation:isolate}
+.stage-clip{position:absolute;inset:0;overflow:hidden}
 .stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100svh * 1.7143));aspect-ratio:1536/896;
   transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform;transition:transform 2.2s cubic-bezier(.65,0,.2,1)}
 .stage .scene{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.72) saturate(.85);transition:filter 1.6s ease .6s}
@@ -284,7 +285,18 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
 .replay{position:absolute;right:16px;bottom:max(28px,env(safe-area-inset-bottom));z-index:3;appearance:none;border:1px solid rgba(255,255,255,.25);
   background:rgba(8,24,51,.55);color:#fff;font:600 12px var(--mono);padding:8px 12px;border-radius:999px;cursor:pointer;opacity:0;transition:opacity .6s}
 .door-hero.ready .replay{opacity:1}
-@media(max-width:699px){.replay{top:76px;bottom:auto}}
+@media(max-width:699px){
+  .replay{top:76px;bottom:auto}
+  .door-hero{background:var(--night)}
+  .stage-clip{transition:bottom 2.2s cubic-bezier(.65,0,.2,1)}
+  .door-hero.in .stage-clip{bottom:46%}
+  .stage-clip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,var(--night));opacity:0;transition:opacity 1.2s ease 1s}
+  .door-hero.in .stage-clip::after{opacity:1}
+  .door-hero::after{display:none}
+  .door-copy h1{font-size:46px}
+  .door-copy .tag{font-size:16px}
+  .door-call{gap:8px}.door-call .gbtn{flex:1;padding:13px 10px}
+}
 
 /* tiles on the home page */
 .tiles{display:grid;gap:14px;margin-top:36px}

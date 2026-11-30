@@ -254,8 +254,10 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
   transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform;
   transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
 .hole{position:absolute;left:28.274%;top:34.605%;width:44.048%;height:45%;overflow:hidden;background:#05070b}
-.inside{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;
+.inside{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;
   filter:brightness(.18) saturate(.6);transition:filter 1.4s ease .9s}
+.inside--bg{object-fit:cover;transform:scale(1.15)}
+.door-hero .inside--bg,.door-hero.up .inside--bg{filter:blur(22px) brightness(.45) saturate(.8)}
 .inside-glow{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 100%,rgba(255,214,150,.35),transparent 70%);
   opacity:0;transition:opacity 1.2s ease 1.2s;mix-blend-mode:screen}
 .curtain{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;transform:translateY(0);

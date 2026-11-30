@@ -190,6 +190,8 @@ h2 em{font-style:italic;color:var(--blue)}
 .card .bd{padding:20px 20px 24px}
 .card h3{font-size:22px;font-weight:800}
 .card p{color:var(--ink-2);margin:.5em 0 0;font-size:16px}
+.slot{display:grid;place-items:center;text-align:center;padding:20px;height:100%;color:var(--ink-2);font:500 13px/1.5 var(--mono);background:repeating-linear-gradient(135deg,#eef2f8 0 12px,#e6ecf5 12px 24px)}
+.slot b{display:block;color:var(--blue-2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
 .card .tag2{font:600 13px var(--mono);color:var(--blue-2);margin-top:12px}
 
 /* ---------- pricer ---------- */
@@ -246,7 +248,7 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
 <body>
 
 <header class="bar" id="bar">
-  <a href="#top" aria-label="ADG Car Care home"><img src="media/adg-logo.png" alt="ADG Car Care" width="720" height="215"></a>
+  <a href="#top" aria-label="ADG Car Care home"><img src="media/adg-logo.png?v=2" alt="ADG Car Care" width="720" height="215"></a>
   <nav>
     <a href="#services">Services</a>
     <a href="#price">Prices</a>
@@ -298,9 +300,8 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
   <div class="wrap">
     <p class="kicker rv">From our ramps</p>
     <h2 class="rv">Real jobs, done <em>right here.</em></h2>
-    <p class="lede rv">Every photo below is from our own workshop.</p>
     <div class="svc">
-      <article class="card rv"><div class="ph"><img src="media/fb-lift-fiesta.webp" alt="Fiesta on the lift for a service" loading="lazy"></div>
+      <article class="card rv"><div class="ph"><img src="media/motbay-800.webp" alt="A car on the brake rollers over an MOT pit" loading="lazy"></div>
         <div class="bd"><h3>Servicing &amp; MOTs</h3><p>Interim, full and major services to your maker's schedule, and MOTs for cars, vans and motorhomes. Book them together and save.</p><div class="tag2">MOT guide £45 · service from £119</div></div></article>
       <article class="card rv"><div class="ph"><img src="media/fb-clutch.webp" alt="A new clutch and pressure plate fitted, seen from under the car" loading="lazy"></div>
         <div class="bd"><h3>Clutches &amp; gearboxes</h3><p>Slipping, juddering or a heavy pedal. Clutches, flywheels and gearbox work, the jobs plenty of garages turn away.</p><div class="tag2">Quoted on inspection</div></div></article>
@@ -316,7 +317,7 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
         <div class="bd"><h3>Vans &amp; motorhomes</h3><p>Class 4 MOTs and servicing for vans and motorhomes up to 12 seats, plus goods vehicles under 3 tonnes.</p><div class="tag2">Ring for a price</div></div></article>
       <article class="card rv"><div class="ph"><img src="media/diagnostics-800.webp" alt="A diagnostic tablet plugged into a car's OBD port" loading="lazy"></div>
         <div class="bd"><h3>Diagnostics &amp; electrical</h3><p>Warning lights, poor running and electrical faults. We read the codes, find the real cause and tell you straight.</p><div class="tag2">Diagnostic guide £45</div></div></article>
-      <article class="card rv"><div class="ph"><img src="media/motbay-800.webp" alt="A car on the brake rollers over an MOT pit" loading="lazy"></div>
+      <article class="card rv"><div class="ph"><div class="slot"><div><b>Photo to come</b>Tyres or exhaust job at ADG</div></div></div>
         <div class="bd"><h3>Tyres, exhausts &amp; batteries</h3><p>Tyres supplied and fitted, exhausts, and batteries tested and replaced on the spot.</p><div class="tag2">Free battery test</div></div></article>
     </div>
   </div>
@@ -433,7 +434,7 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
 
 <footer>
   <div class="wrap">
-    <img src="media/adg-logo.png" alt="ADG Car Care">
+    <img src="media/adg-logo.png?v=2" alt="ADG Car Care">
     <span>1 Squire Drive, Brynmenyn, Bridgend CF32 9TX · 01656 729300</span>
     <span>Website by QuickSite</span>
   </div>

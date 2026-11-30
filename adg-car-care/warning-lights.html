@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRepair","name":"ADG Car Care","alternateName":"ADG Car Care and Peak Performance",
 "slogan":"For all your motoring needs","telephone":"+441656729300","image":"media/fb-lift-fiesta.webp",
@@ -76,7 +76,23 @@
   <a class="gbtn gbtn--onlight" href="tel:+441656729300"><i class="gbtn__rim"></i><span>Call</span></a>
   <a class="gbtn gbtn--wa" href="https://wa.me/441656729300" target="_blank" rel="noopener"><i class="gbtn__rim"></i><span>WhatsApp</span></a>
 </div>
-<script src="assets/site.js?v=10"></script>
+<aside class="fin" id="fin" hidden aria-label="0% finance offer">
+  <i class="fin__rim"></i>
+  <button class="fin__head" aria-expanded="false" aria-controls="finBody">
+    <span class="fin__big">0%<small>FINANCE</small></span>
+    <span class="fin__t"><b>Spread the cost</b><span>Interest-free over 3, 6 or 9 months. Tap to work it out.</span></span>
+  </button>
+  <button class="fin__x" aria-label="Close the finance offer">×</button>
+  <div class="fin__body" id="finBody"><div class="fin__in"><div class="fin__pad">
+    <div class="fin__row"><span>Your bill</span><b id="finAmtOut">£600</b></div>
+    <input id="finAmt" type="range" min="150" max="3000" step="50" value="600" aria-label="Bill amount">
+    <div class="fin__months"><button data-m="3" aria-pressed="false">3 months</button><button data-m="6" aria-pressed="true">6 months</button><button data-m="9" aria-pressed="false">9 months</button></div>
+    <div class="fin__pay"><span>You pay</span><b id="finPay">£100</b></div>
+    <a class="gbtn gbtn--wa" id="finWa" href="https://wa.me/441656729300" target="_blank" rel="noopener"><i class="gbtn__rim"></i><span>Ask about finance</span></a>
+    <p class="fin__fine">0% interest, nothing extra to pay. Subject to status and approval, 18+, UK residents. Covers servicing, MOT work and repairs, and you can add to it later. Coming soon: message us to hear the day it goes live.</p>
+  </div></div></div>
+</aside>
+<script src="assets/site.js?v=11"></script>
 <script data-qs-beacon="2">(function(){try{var h=location.hostname;if(h==='localhost'||h==='127.0.0.1')return;if(navigator.webdriver)return;var me=false;try{if(/(^|[?&])x=off(&|$)/.test(location.search)){localStorage.removeItem('qs-me');}else if(/(^|[?&])x=me(&|$)/.test(location.search)){localStorage.setItem('qs-me','1');me=true;}else if(localStorage.getItem('qs-me')==='1'){me=true;}}catch(e){}if(me)return;var pg='adg-lights.html';var rf='';try{rf=document.referrer?new URL(document.referrer).hostname:''}catch(e){}fetch('https://quicksite-stats-89aa38a9.base44.app/api/functions/hit',{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({page:pg,ref:rf})}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>

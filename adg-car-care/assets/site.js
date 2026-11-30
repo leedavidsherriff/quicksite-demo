@@ -141,3 +141,27 @@
   addEventListener('resize',zoom);
   document.getElementById('replay').addEventListener('click',play);
 })();
+
+// floating 0% finance card: slides in, expands to a spread-the-cost calculator
+(function(){
+  var fin=document.getElementById('fin'); if(!fin) return;
+  try{ if(sessionStorage.getItem('adg-fin-x')) return; }catch(e){}
+  var head=fin.querySelector('.fin__head'), x=fin.querySelector('.fin__x'), amt=document.getElementById('finAmt'),
+      amtOut=document.getElementById('finAmtOut'), pay=document.getElementById('finPay'), wa=document.getElementById('finWa'),
+      mb=[].slice.call(fin.querySelectorAll('.fin__months button')), months=6;
+  function money(v){ return '£'+(Math.round(v*100)/100).toFixed(v%1?2:0); }
+  function calc(){
+    var a=+amt.value, m=a/months;
+    amtOut.textContent='£'+a; pay.innerHTML=money(Math.ceil(m*100)/100)+' <small>× '+months+'</small>';
+    wa.href='https://wa.me/441656729300?text='+encodeURIComponent("Hi ADG, I'm interested in the 0% finance: about £"+a+" over "+months+" months.");
+  }
+  mb.forEach(function(b){ b.addEventListener('click',function(){ months=+b.dataset.m; mb.forEach(function(o){o.setAttribute('aria-pressed',o===b)}); calc(); }); });
+  amt.addEventListener('input',calc); calc();
+  head.addEventListener('click',function(){ var o=fin.classList.toggle('open'); head.setAttribute('aria-expanded',o); });
+  x.addEventListener('click',function(e){ e.stopPropagation(); fin.classList.remove('show'); try{sessionStorage.setItem('adg-fin-x','1')}catch(e){} });
+  function show(){ fin.hidden=false; requestAnimationFrame(function(){ fin.classList.add('show'); }); }
+  var hero=document.getElementById('doorHero');
+  if(hero){ // wait for the door intro to finish
+    var t=setInterval(function(){ if(hero.classList.contains('ready')){ clearInterval(t); setTimeout(show,1400); } },300);
+  } else setTimeout(show,2500);
+})();

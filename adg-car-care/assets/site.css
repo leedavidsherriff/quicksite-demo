@@ -320,3 +320,55 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
   .stage,.scene,.spill,.door-copy{transition:none}
   .door-hero.up .curtain{animation:none;transform:translateY(-66%)}
 }
+
+/* ================= floating 0% finance ad ================= */
+.fin{position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:25;width:min(340px,calc(100vw - 32px));
+  color:#fff;border-radius:22px;isolation:isolate;
+  background:radial-gradient(120% 140% at 0% 0%,#1d6fe8 0%,#0a3d91 55%,#081833 100%);
+  box-shadow:0 24px 60px -18px rgba(8,24,51,.7),0 0 0 1px rgba(255,255,255,.14) inset;
+  transform:translateY(calc(100% + 40px));opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1.15),opacity .5s}
+.fin.show{transform:none;opacity:1;animation:fin-float 5s ease-in-out 1s infinite}
+@keyframes fin-float{50%{translate:0 -6px}}
+.fin__rim{position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;overflow:hidden;z-index:-1;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.fin__rim::before{content:"";position:absolute;left:50%;top:50%;width:240%;aspect-ratio:1;
+  background:conic-gradient(from 0deg,transparent 0deg,var(--plate) 24deg,transparent 70deg,transparent 180deg,var(--sky) 204deg,transparent 250deg);
+  animation:gbtn-spin 5s linear infinite}
+.fin__head{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 14px 14px 16px;cursor:pointer;
+  appearance:none;border:0;background:none;color:inherit;width:100%;text-align:left;font:inherit}
+.fin__big{font:900 44px/.9 var(--wide);font-stretch:62%;color:var(--plate);letter-spacing:-.02em;text-shadow:0 0 24px rgba(247,212,23,.35)}
+.fin__big small{display:block;font:700 11px var(--mono);letter-spacing:.14em;color:#fff;margin-top:4px;text-shadow:none}
+.fin__t b{display:block;font:850 18px/1.1 var(--wide);font-stretch:110%}
+.fin__t span{display:block;font-size:13.5px;color:rgba(255,255,255,.8);margin-top:3px}
+.fin__x{appearance:none;border:0;background:rgba(255,255,255,.12);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;
+  font:700 16px/1 var(--wide);position:absolute;right:10px;top:10px}
+.fin__head{padding-right:46px}
+.fin__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.1,1)}
+.fin.open .fin__body{grid-template-rows:1fr}
+.fin__in{overflow:hidden}
+.fin__pad{padding:0 16px 16px}
+.fin__row{display:flex;justify-content:space-between;align-items:baseline;font:500 13px var(--mono);color:rgba(255,255,255,.75)}
+.fin__row b{font:900 26px var(--wide);font-stretch:62%;color:#fff}
+.fin input[type=range]{width:100%;margin:8px 0 12px;accent-color:var(--plate)}
+.fin__months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.fin__months button{appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;
+  padding:9px 0;font:700 14px var(--wide);cursor:pointer}
+.fin__months button[aria-pressed=true]{background:var(--plate);color:#111;border-color:var(--plate)}
+.fin__pay{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.22);border-radius:14px;padding:12px 14px}
+.fin__pay span{font:500 13px var(--mono);color:rgba(255,255,255,.75)}
+.fin__pay b{font:900 34px/1 var(--wide);font-stretch:62%;color:var(--plate)}
+.fin__pay b small{font:600 13px var(--mono);color:#fff}
+.fin .gbtn{width:100%;margin-top:12px;padding:13px 16px}
+.fin__fine{font:500 10.5px/1.45 var(--mono);color:rgba(255,255,255,.6);margin:10px 0 0}
+@media(max-width:700px){
+  .fin{left:12px;right:12px;width:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px)}
+  .fin__big{font-size:36px}
+  .fin__t span{display:none}
+  .fin__head{padding:10px 44px 10px 14px}
+}
+/* home page: the door intro plays first, so the card keeps out of its way until the buttons show */
+.is-home .fin:not(.show){visibility:hidden}
+@media (prefers-reduced-motion: reduce){
+  .fin,.fin__body{transition:none}.fin.show{animation:none}.fin__rim::before{animation:none}
+}

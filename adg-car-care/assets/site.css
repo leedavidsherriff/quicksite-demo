@@ -321,6 +321,32 @@ footer img{height:56px;width:auto;border-radius:10px;background:#fff;padding:6px
   .door-hero.up .curtain{animation:none;transform:translateY(-66%)}
 }
 
+/* ================= search-term pages ================= */
+.sec--page h1{font-size:clamp(34px,5.6vw,58px);font-weight:900}
+.sec--page h1 + .lede{margin-top:14px}
+.door-copy h1 .h1-sub{display:block;font:italic 800 clamp(17px,2.3vw,24px)/1.25 var(--wide);font-stretch:100%;color:rgba(255,255,255,.92);margin-top:10px;letter-spacing:0}
+.cardlink{color:inherit;text-decoration:none}
+.cardlink::after{content:" →";color:var(--blue)}
+.card{position:relative}
+.card .cardlink::before{content:"";position:absolute;inset:0}
+.lp-grid{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.lp-grid{grid-template-columns:1.1fr .9fr;gap:48px}}
+.lp-price{font:600 15px var(--mono);color:var(--blue-2);background:rgba(22,104,227,.08);border:1px solid rgba(22,104,227,.2);padding:10px 14px;border-radius:12px;display:inline-block;margin:6px 0 0}
+.lp-ph{margin:0;border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(10,61,145,.4)}
+.lp-ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.lp-ph figcaption{position:absolute;left:14px;bottom:14px;font:600 12px var(--mono);color:#fff;background:rgba(8,24,51,.72);padding:7px 11px;border-radius:999px}
+.lp-cols{display:grid;gap:16px;margin-top:48px}
+@media(min-width:800px){.lp-cols{grid-template-columns:1fr 1fr}}
+.lp-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.lp-card h2,.lp-faq h2{font-size:24px;font-weight:850}
+.lp-card ul{margin:14px 0 0;padding-left:20px;color:var(--ink-2)}
+.lp-card li{margin:6px 0}
+.lp-faq{margin-top:48px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:10px}
+.faq summary{font-weight:750;cursor:pointer}
+.faq p{color:var(--ink-2);margin:.6em 0 0}
+.lp-more{margin-top:32px}
+
 /* ================= floating 0% finance ad ================= */
 .fin{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:25;width:min(340px,calc(100vw - 32px));
   color:#fff;border-radius:22px;isolation:isolate;
